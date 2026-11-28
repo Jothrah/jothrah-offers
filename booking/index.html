@@ -19,6 +19,7 @@
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#f5f8f6;color:#0b2e1f;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.6}
 a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+@media (min-width:1100px){.wrap{max-width:1400px}}
 header{background:#0b2e1f;color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 6px 18px rgba(11,46,31,.18)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
 .hd img{height:40px;width:auto;display:block}
@@ -131,6 +132,12 @@ footer.sf{background:#0b2e1f;color:#b9cfc3;padding:40px 0 0;font-size:14.5px}
 @media (max-width:900px){.sf-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.sh-search{display:none}.sh-logo img{height:34px}.sh-in{gap:8px;min-height:60px}.tick{height:36px}.tick-track span{font-size:13px}}
 @media (max-width:560px){.sf-grid{grid-template-columns:1fr}.sh-menu span{display:none}}
+html[dir=ltr] .drawer-pn{right:auto;left:0}
+html[dir=ltr] .tick-track{animation-name:tkl}
+@keyframes tkl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+html[dir=ltr] input[name=phone]{text-align:left!important}
+html[dir=ltr] body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.lang{display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:12px;background:#173f2e;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -143,6 +150,7 @@ footer.sf{background:#0b2e1f;color:#b9cfc3;padding:40px 0 0;font-size:14.5px}
 <nav class="sh-nav" aria-label="أقسام المتجر"><a href="https://jothrah.com/ar/PublicHealth-Insecticide/c1409105685">الصحة العامة</a><a href="https://jothrah.com/ar/Pesticides/c199643191">المبيدات الزراعية</a><a href="https://jothrah.com/ar/Fertilizers/c63252591">الأسمدة</a><a href="https://jothrah.com/ar/Seeds/c2074406823">البذور</a><a class="on" href="https://offers.jothrah.com/booking/" aria-current="page">رش المنازل</a></nav>
 <div class="sh-end">
 <form class="sh-search" action="https://jothrah.com/ar/search" method="get" role="search"><input type="search" name="q" placeholder="ابحث عن منتج أو حشرة…" aria-label="ابحث في المتجر"><button type="submit" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>
+<a class="lang" id="langBtn" href="?lang=en" hreflang="en" lang="en">English</a>
 <a class="sh-ic acc" href="https://jothrah.com/ar/account/orders" aria-label="حسابي"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
 <a class="sh-ic cart" href="https://jothrah.com/ar/cart" aria-label="السلة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11.2L21 8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></a>
 </div>
@@ -295,6 +303,94 @@ function done(ref,d){
 </script>
 <script>
 (function(){var d=document.getElementById('drawer'),b=document.getElementById('menuBtn');function o(v){d.classList.toggle('open',v);d.setAttribute('aria-hidden',v?'false':'true');b.setAttribute('aria-expanded',v?'true':'false');document.body.style.overflow=v?'hidden':''}b.addEventListener('click',function(){o(true)});d.addEventListener('click',function(e){if(e.target.hasAttribute('data-x'))o(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')o(false)});})();
+</script>
+<script>
+(function(){
+var q='';try{q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase()}catch(e){}
+var L=q;
+if(L!=='en'&&L!=='ar'){try{L=localStorage.getItem('jthLang')||''}catch(e){}}
+if(L!=='en'&&L!=='ar'){L=/jothrah\.com\/en(\/|$)/.test(document.referrer||'')?'en':'ar'}
+try{localStorage.setItem('jthLang',L)}catch(e){}
+var lb=document.getElementById('langBtn');
+if(L!=='en'){if(lb){lb.href='?lang=en'}return}
+if(lb){lb.href='?lang=ar';lb.textContent='عربي';lb.setAttribute('lang','ar');lb.setAttribute('hreflang','ar')}
+var M={
+'احجز رش المنازل داخل الرياض | جذرة':'Book Home Pest Spraying in Riyadh | Jothrah',
+'إعلانات المتجر':'Store announcements',
+'🌱 موسم الزراعة الشتوي: استخدم كود JOTH10 واحصل على خصم خاص، متاح فقط عند الدفع عبر وسائل دفع محددة.':'🌱 Winter planting season: use code JOTH10 for a special discount, available only with selected payment methods.',
+'شحن سريع ومضمون':'Fast, reliable shipping',
+'توصيل لجميع مناطق المملكة':'Delivery across Saudi Arabia',
+'جميع المنتجات في متجرنا مسجلة لدى الجهات الرسمية، يتم استخدام المنتجات وفق التعليمات والإرشادات الخاصة بكل منتج':'All products in our store are officially registered. Use each product according to its instructions and guidelines.',
+'القائمة':'Menu','متجر جذرة':'Jothrah store','أقسام المتجر':'Store categories',
+'الصحة العامة':'Public Health','المبيدات الزراعية':'Agricultural Pesticides','الأسمدة':'Fertilizers','البذور':'Seeds','رش المنازل':'Home Spraying',
+'ابحث عن منتج أو حشرة…':'Search for a product or pest…','ابحث في المتجر':'Search the store','بحث':'Search','حسابي':'My account','السلة':'Cart','إغلاق':'Close','المدونة':'Blog','تواصل واتساب':'WhatsApp us',
+'داخل مدينة الرياض فقط':'Inside Riyadh city only',
+'احجز رش المنازل':'Book Home Pest Spraying',
+'عبّ بياناتك ونوع الحشرة، ونتواصل معك نأكد الموعد والمبلغ.':'Fill in your details and the pest type, and we will contact you to confirm the time and price.',
+'الحجز غير مؤكد':'Booking not confirmed yet',
+'طلبك يوصلنا كحجز مبدئي، ويتأكد بعد ما نتواصل معك ونتفق على الموعد والمبلغ.':'Your request reaches us as a tentative booking and is confirmed once we contact you and agree on the time and price.',
+'بياناتك':'Your details','الاسم':'Name','رقم الجوال':'Mobile number',
+'وين المكان؟':'Where is the place?','شارك موقعي':'Share my location','حدّث موقعي':'Update my location',
+'موقعك يساعد الفني يوصل لك بسرعة':'Your location helps the technician reach you quickly',
+'الحي':'District','اكتب اسم الحي':'Type the district name','نوع المكان':'Place type','اختر':'Choose',
+'شقة':'Apartment','دور':'Floor','فيلا':'Villa','استراحة':'Rest house','مكتب أو محل':'Office or shop','مستودع':'Warehouse','غير ذلك':'Other',
+'وصف العنوان':'Address details','الشارع أو أقرب معلم (مطلوب إذا ما شاركت موقعك)':'Street or nearest landmark (required if you don\'t share your location)',
+'المساحة أو عدد الغرف':'Size or number of rooms','اختياري':'Optional','مثال: 4 غرف ومطبخ':'e.g. 4 rooms and a kitchen',
+'وش الحشرة اللي عندك؟':'Which pest do you have?',
+'صراصير':'Cockroaches','بق الفراش':'Bed bugs','نمل':'Ants','نمل أبيض (أرضة)':'Termites','فئران':'Rats & mice','بعوض وذباب':'Mosquitoes & flies','عقارب وزواحف':'Scorpions & reptiles','براغيث وقراد':'Fleas & ticks','غير متأكد':'Not sure',
+'وصف المشكلة':'Describe the problem','اختياري: وين تشوفها وكم صار لها':'Optional: where you see them and for how long',
+'الموعد اللي يناسبك':'Preferred appointment','التاريخ المفضّل':'Preferred date','الفترة':'Time slot',
+'صباحاً (8 - 12)':'Morning (8 – 12)','عصراً (12 - 5)':'Afternoon (12 – 5)','مساءً (5 - 10)':'Evening (5 – 10)','أي وقت':'Any time',
+'ملاحظات':'Notes','مثال: فيه أطفال أو حيوانات أليفة في البيت':'e.g. there are children or pets at home',
+'أفهم إن الحجز غير مؤكد لحين يتواصل معي فريق جذرة ويأكد الموعد والمبلغ.':'I understand the booking is not confirmed until the Jothrah team contacts me and confirms the time and price.',
+'أرسل طلب الحجز':'Send booking request','جاري الإرسال…':'Sending…',
+'وش يصير بعد ما ترسل الطلب؟':'What happens after you send it?',
+'يوصلنا طلبك فوراً كحجز مبدئي.':'Your request reaches us instantly as a tentative booking.',
+'نتواصل معك على جوالك نسأل عن التفاصيل.':'We call you on your mobile to ask about the details.',
+'نتفق على الموعد والمبلغ، ونأكد لك الحجز.':'We agree on the time and price, and confirm your booking.',
+'يجيك الفني في الموعد.':'The technician arrives at the agreed time.',
+'تبي تسأل قبل؟ راسلنا واتساب':'Questions first? Message us on WhatsApp',
+'مبيدات وأسمدة وبذور أصلية ومسجلة، مع إرشاد من مهندس زراعي قبل وبعد الشراء.':'Genuine, registered pesticides, fertilizers and seeds, with guidance from an agricultural engineer before and after purchase.',
+'راسلنا على الواتساب':'Message us on WhatsApp','الأقسام':'Categories','المساعدة':'Help',
+'من نحن':'About us','الشحن والتوصيل':'Shipping & delivery','سياسة الاستبدال والاسترجاع':'Exchange & return policy','سياسة الخصوصية وشروط الاستخدام':'Privacy policy & terms','اتصل بنا':'Contact us',
+'تواصل معنا':'Contact us','اتصال:':'Call:','المملكة العربية السعودية - الرياض':'Riyadh, Saudi Arabia',
+'وثيقة العمل الحر FL-205735845':'Freelance certificate FL-205735845','© 2026 جذرة. جميع الحقوق محفوظة.':'© 2026 Jothrah. All rights reserved.',
+'جذرة للأسمدة والمبيدات والبذور':'Jothrah fertilizers, pesticides and seeds','جذرة':'Jothrah',
+'جهازك ما يدعم تحديد الموقع، اكتب وصف العنوان':'Your device doesn\'t support location. Please type the address details',
+'جاري تحديد موقعك…':'Finding your location…',
+'موقعك يظهر خارج الرياض. الخدمة داخل مدينة الرياض فقط':'Your location appears to be outside Riyadh. The service is inside Riyadh city only',
+'تم تحديد موقعك داخل الرياض ✓':'Location found inside Riyadh ✓',
+'ما سمحت بالوصول للموقع. اكتب وصف العنوان بدلاً منه':'Location access was not allowed. Please type the address details instead',
+'تعذر تحديد الموقع، جرّب مرة ثانية أو اكتب وصف العنوان':'Couldn\'t get your location. Try again or type the address details',
+'اكتب اسمك':'Please enter your name','اكتب رقم جوال سعودي صحيح يبدأ بـ 05':'Enter a valid Saudi mobile number starting with 05',
+'اختر نوع المكان':'Please choose the place type','شارك موقعك أو اكتب وصف العنوان':'Share your location or type the address details',
+'اختر نوع الحشرة':'Please choose the pest type','اختر تاريخ اليوم أو بعده':'Choose today or a later date','اختر الفترة المناسبة':'Please choose a time slot',
+'لازم توافق على أن الحجز غير مؤكد لحين نتواصل معك':'Please confirm you understand the booking isn\'t confirmed until we contact you',
+'صار خطأ أثناء الإرسال، جرّب مرة ثانية أو راسلنا على الواتساب':'Something went wrong while sending. Try again or message us on WhatsApp',
+'وصلنا طلبك':'We received your request','لحين نتواصل معك ونأكد الموعد والمبلغ.':'until we contact you and confirm the time and price.',
+'بنتصل عليك على رقمك قريباً. احتفظ برقم الحجز.':'We will call you soon. Please keep your booking number.',
+'تابع طلبك على الواتساب':'Follow up on WhatsApp','ارجع للمتجر':'Back to the store'
+};
+function tr(v){if(v==null)return null;var k=v.replace(/\s+/g,' ').trim();return M.hasOwnProperty(k)?M[k]:null}
+var html=document.documentElement;html.lang='en';html.dir='ltr';
+document.title=M[document.title]||document.title;
+document.querySelectorAll('option:not([value])').forEach(function(o){o.setAttribute('value',o.textContent)});
+var busy=false;
+function run(){
+ if(busy)return;busy=true;
+ try{
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,list=[];
+ while((n=w.nextNode())){var p=n.parentElement;if(!p||/SCRIPT|STYLE/.test(p.tagName))continue;var r=tr(n.textContent);if(r!=null)list.push([n,r])}
+ list.forEach(function(x){var t=x[0].textContent;x[0].textContent=(/^\s/.test(t)?' ':'')+x[1]+(/\s$/.test(t)?' ':'')});
+ document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(function(e){['placeholder','aria-label','alt','title'].forEach(function(a){var r=tr(e.getAttribute(a));if(r!=null)e.setAttribute(a,r)})});
+ document.querySelectorAll('a[href^="https://jothrah.com/ar"]').forEach(function(a){a.href=a.getAttribute('href').replace('https://jothrah.com/ar','https://jothrah.com/en')});
+ document.querySelectorAll('a[href^="https://offers.jothrah.com/booking/"]').forEach(function(a){if(a.getAttribute('href').indexOf('lang=')<0)a.href='https://offers.jothrah.com/booking/?lang=en'});
+ }catch(e){}
+ busy=false;
+}
+run();
+new MutationObserver(function(){if(!busy)run()}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
 </script>
 </body>
 </html>
