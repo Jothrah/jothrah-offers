@@ -25,7 +25,7 @@ var D={
 "الأحماض الأمينية":"Amino acids","الأسمدة":"Fertilizers","الأسمدة الذوابة":"Water-soluble fertilizers","الأسمدة السائلة":"Liquid fertilizers","الأسمدة العضوية":"Organic fertilizers","الأسمدة المحببة":"Granular fertilizers","الأسمدة الورقية":"Foliar fertilizers",
 "الأكثر طلباً":"Best sellers","البذور":"Seeds","البعوض":"Mosquitoes","البق الدقيقي":"Mealybugs","البياض الدقيقي":"Powdery mildew","البياض الزغبي":"Downy mildew","التربس":"Thrips",
 "التشخيص أولاً":"Diagnosis first","الجراد والنطاط":"Locusts & grasshoppers","الحشائش":"Weeds","الحشرات القشرية":"Scale insects","الحوش والحديقة":"Yard & garden","الدودة القارضة":"Cutworms",
-"الذباب":"Flies","الذبابة البيضاء":"Whiteflies","الصراصير":"Cockroaches","الصراصير؟ لها حل":"Cockroaches? We’ve got a fix","العفن الرمادي":"Gray mold","العقارب والعناكب":"Scorpions & spiders",
+"الذباب":"Flies","الذبابة البيضاء":"Whiteflies","الصراصير":"Cockroaches","الصراصير؟ لها حل":"Cockroaches? We’ve got a fix","العفن الرمادي":"Gray mold","العقارب والعناكب":"Scorpions & spiders","السمك الفضي":"Silverfish",
 "العناصر الصغرى والمخلبية":"Micronutrients & chelates","العنكبوت الأحمر":"Red spider mites","الفئران":"Rodents",
 "الفرق الحقيقي مو في السعر بس؛ الفرق في التشخيص، ووضوح البيانات، والترشيح المناسب لحالتك الزراعية أو المنزلية.":"The real difference isn’t just price. It’s the diagnosis, clear product data, and the right recommendation for your farm or home.",
 "القواقع والبزاق":"Snails & slugs","اللفحة المتأخرة":"Late blight","المادة الفعالة والتركيز والهيئة وطريقة الاستخدام.":"Active ingredient, concentration, formulation and how to use it.",
