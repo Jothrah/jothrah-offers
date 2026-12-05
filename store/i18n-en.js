@@ -4,6 +4,7 @@ if(window.__JTH_I18N_EN)return;window.__JTH_I18N_EN=1;
 var isEn=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0||/^\/en(\/|$)/.test(location.pathname);
 if(!isEn)return;
 var D={
+"اسألنا قبل تشتري":"Ask us before you buy","محتار وش يناسبك؟":"Not sure what fits?","صوّر المشكلة وأرسلها لنا على الواتساب، ونقول لك وش يناسبها وكيف تستخدمه حسب الملصق.":"Snap a photo of the problem and send it on WhatsApp. We will tell you what fits and how to use it per the label.","راسلنا على الواتساب":"Message us on WhatsApp","متصل الآن":"Online","جذرة":"Jothrah","السلام عليكم، عندي صراصير بالمطبخ وش أستخدم؟":"Hi, I have cockroaches in the kitchen. What should I use?","وعليكم السلام، جرّب أدفيون جل للصراصير. تحطه نقاط صغيرة في الزوايا والشقوق.":"Hi! Try Advion cockroach gel. Apply small dots in corners and cracks.","أدفيون جل للصراصير":"Advion Cockroach Gel","يوصل الرياض؟":"Do you deliver to Riyadh?","نوصّل لجميع مناطق المملكة.":"We deliver across all regions of Saudi Arabia.",
 "1 لتر":"1 L","236 مل":"236 ml","30 جرام":"30 g","ر.س":"SAR","103 ر.س":"103 SAR",
 "«فكره جميلة وجودة البذور و التربه ممتازه وتجربه للاطفال ممتعة»":"“A lovely idea. The seeds and soil are excellent quality, and it’s a fun experience for kids.”",
 "· اشترى صندوق المزارع الصغير · تقييم من عميل في متجر سلة":"· Bought the Little Farmer Box · Verified customer review",
