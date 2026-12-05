@@ -68,6 +68,14 @@ main{max-width:1280px;margin:0 auto;padding:16px;display:grid;grid-template-colu
 @media(max-width:560px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nums span{display:flex;flex-direction:column;font-size:12.5px;color:var(--mu);background:#fff;border:1px solid var(--ln);border-radius:10px;padding:6px 8px}
 .nums b{font-size:14.5px;color:var(--ink)}.nums b.ok{color:#1f7a45}
+.disc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.disc-l{font-size:13px;font-weight:700;color:var(--mu)}
+.disc button{font-size:13.5px;font-weight:700;border:1px solid #d6e3db;background:#fff;color:var(--dk);border-radius:10px;min-height:38px;padding:0 11px;cursor:pointer}
+.disc button[aria-pressed=true]{background:var(--dk);color:#fff;border-color:var(--dk)}
+.disc button.max{border-color:#e2b64c;background:#fff8e6}
+.disc button.max[aria-pressed=true]{background:var(--gd);color:var(--dk)}
+.disc-c{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mu)}
+.disc-c input{width:76px;min-height:38px;font-size:15px;padding:4px 8px}
 .lnf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;font-size:13.5px}
 .warn{color:#8a5a00;background:#fff5dc;border:1px solid #f1d58c;border-radius:9px;padding:3px 9px;font-weight:700}
 .cost{display:flex;align-items:center;gap:6px;color:var(--mu);font-weight:600;margin-inline-start:auto}
@@ -171,7 +179,7 @@ main{max-width:1280px;margin:0 auto;padding:16px;display:grid;grid-template-colu
       <p class="err2 hide" id="missing"></p>
       <p class="empty" id="empty">ابحث عن منتج واضغط عليه عشان ينضاف للعرض. الخصم يبدأ من 10 عبوات من نفس المنتج.</p>
       <ul class="lines" id="lines"></ul>
-      <p class="note">الخصم: من 10 عبوات 3% • من 25 عبوة 5% • من 50 عبوة 7%. سعر الحبة ما ينزل عن التكلفة + 5 ريال (أو 5%). التكلفة من <span id="costSrc">تصدير سلة</span>، وتقدر تعدلها لكل منتج. التكلفة والربح ما يظهرون في العرض.</p>
+      <p class="note">الخصم التلقائي: من 10 عبوات 3% • من 25 عبوة 5% • من 50 عبوة 7%. أو اختر نسبة بنفسك لكل منتج، والنسب ما تطلع فوق «أقصى» نسبة ما تخسرك. سعر الحبة ما ينزل عن التكلفة + 5 ريال (أو 5%). التكلفة من <span id="costSrc">تصدير سلة</span>، وتقدر تعدلها لكل منتج. التكلفة والربح ما يظهرون في العرض.</p>
     </div>
 
     <div class="card sum">
@@ -316,13 +324,21 @@ function priceLine(l,p){
   const qty=Math.max(1,Math.floor(l.qty||1));
   const base=p.price;
   const cost=(l.cost!==undefined&&l.cost!==null)?l.cost:p.cost;
-  const tier=tierPct(qty);
+  const auto=l.disc===undefined||l.disc===null;
+  const tier=auto?tierPct(qty):l.disc;
   let unit=r2(base*(1-tier/100)),capped=false;
   if(cost!==null&&cost!==undefined&&tier>0){const fl=r2(floorOf(cost));if(unit<fl){unit=Math.min(base,fl);capped=true}}
   const pct=base>0?r2((base-unit)/base*100):0;
-  return {l,p,qty,base,pct,tier,unit,total:r2(unit*qty),capped,cost:cost??null,profit:(cost!==null&&cost!==undefined)?r2((unit-cost)*qty):null};
+  const maxPct=(cost!==null&&cost!==undefined&&base>0)?Math.max(0,Math.floor((base-floorOf(cost))/base*1000)/10):null;
+  return {l,p,qty,base,pct,tier,auto,maxPct,unit,total:r2(unit*qty),capped,cost:cost??null,profit:(cost!==null&&cost!==undefined)?r2((unit-cost)*qty):null};
 }
 
+const DISC_STEPS=[3,5,7,10,15,20,25,30];
+function discOptions(x){
+  // نسب الخصم المتاحة: لحد أقصى نسبة ما تخسرك (التكلفة + 5 ريال). إذا التكلفة غير معروفة نوقف عند 10%
+  const lim=x.maxPct!==null?x.maxPct:10;
+  return DISC_STEPS.filter(v=>v<=lim);
+}
 /* ---------- المسودة ---------- */
 function emptyDraft(){return {no:newNo(),date:today(),lines:[],name:"",phone:"",city:"",note:""}}
 function save(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft))}catch{}}
@@ -359,7 +375,17 @@ function render(){
       </div>
       <div class="lnf">
         ${x.capped?`<span class="warn">${x.pct>0?`الخصم انوقف عند ${x.pct}% عشان ما تخسر`:"بدون خصم: هامش هذا المنتج ما يتحمل خصم"}</span>`:""}
-        ${x.tier===0&&x.qty<10?`<span class="mu" style="margin:0">باقي ${10-x.qty} عبوة ويبدأ خصم 3%</span>`:""}
+        ${x.cost===null?`<span class="warn">التكلفة غير معروفة: اكتبها عشان تنحسب أقصى نسبة</span>`:""}
+        ${x.auto&&x.tier===0&&x.qty<10?`<span class="mu" style="margin:0">باقي ${10-x.qty} عبوة ويبدأ خصم 3%</span>`:""}
+      </div>
+      <div class="disc" role="group" aria-label="نسبة الخصم">
+        <span class="disc-l">الخصم:</span>
+        <button type="button" data-act="disc" data-v="auto" aria-pressed="${x.auto}">تلقائي${x.auto&&x.tier?` (${x.tier}%)`:""}</button>
+        ${discOptions(x).map(v=>`<button type="button" data-act="disc" data-v="${v}" aria-pressed="${!x.auto&&x.l.disc===v}">${v}%</button>`).join("")}
+        ${x.maxPct!==null?`<button type="button" class="max" data-act="disc" data-v="${x.maxPct}" aria-pressed="${!x.auto&&x.l.disc===x.maxPct}">أقصى ${x.maxPct}%</button>`:""}
+        <label class="disc-c">أخرى <input type="number" inputmode="decimal" min="0" max="${x.maxPct??90}" step="0.1" data-act="discv" value="${!x.auto&&!discOptions(x).includes(x.l.disc)&&x.l.disc!==x.maxPct?x.l.disc:""}" placeholder="%" aria-label="نسبة خصم أخرى"></label>
+      </div>
+      <div class="lnf">
         <label class="cost">التكلفة <input type="number" inputmode="decimal" min="0" data-act="cost" value="${x.l.cost??""}" placeholder="${x.p.cost!==null?x.p.cost:"غير معروفة"}" aria-label="تكلفة الحبة"></label>
         <span class="pr ${x.profit!==null&&x.profit<=0?"bad":""}">${x.profit===null?"الربح غير معروف":"ربحك "+money(x.profit)}</span>
       </div>
@@ -420,11 +446,13 @@ $("lines").addEventListener("click",e=>{
   if(b.dataset.act==="rm")draft.lines=draft.lines.filter(x=>x!==l);
   if(b.dataset.act==="inc")l.qty=Math.min(100000,(l.qty||1)+1);
   if(b.dataset.act==="dec")l.qty=Math.max(1,(l.qty||1)-1);
+  if(b.dataset.act==="disc"){if(b.dataset.v==="auto")delete l.disc;else l.disc=Number(b.dataset.v)}
   save();render();
 });
 $("lines").addEventListener("change",e=>{
   const i=e.target;const l=lineOf(i);if(!l)return;
   if(i.dataset.act==="qty")l.qty=Math.max(1,Math.min(100000,Math.floor(Number(i.value))||1));
+  if(i.dataset.act==="discv"){const v=Number(i.value);if(i.value.trim()===""||!Number.isFinite(v))delete l.disc;else l.disc=Math.max(0,Math.min(90,r2(v)))}
   if(i.dataset.act==="cost"){if(i.value.trim()==="")delete l.cost;else l.cost=Math.max(0,Number(i.value)||0)}
   save();render();
 });
