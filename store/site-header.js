@@ -96,3 +96,6 @@ FR.addEventListener('click',function(e){var t=e.target.closest('[data-acc]');if(
  return true}
 if(!mk()){var n=0,iv=setInterval(function(){if(mk()||++n>300)clearInterval(iv)},50);document.addEventListener('DOMContentLoaded',mk);}
 })();
+
+/* JTH_RECENT_TRACK: يحفظ آخر المنتجات اللي شافها الزائر لقسم «تابع من حيث توقفت» */
+(function(){try{var m=location.pathname.match(/\/p(\d+)\/?$/);if(!m)return;var id=+m[1],k='jth_recent_salla',l=[];try{l=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}l=l.filter(function(x){return x!==id});l.unshift(id);localStorage.setItem(k,JSON.stringify(l.slice(0,16)))}catch(e){}})();
