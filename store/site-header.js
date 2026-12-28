@@ -99,3 +99,9 @@ if(!mk()){var n=0,iv=setInterval(function(){if(mk()||++n>300)clearInterval(iv)},
 
 /* JTH_RECENT_TRACK: يحفظ آخر المنتجات اللي شافها الزائر لقسم «تابع من حيث توقفت» */
 (function(){try{var m=location.pathname.match(/\/p(\d+)\/?$/);if(!m)return;var id=+m[1],k='jth_recent_salla',l=[];try{l=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}l=l.filter(function(x){return x!==id});l.unshift(id);localStorage.setItem(k,JSON.stringify(l.slice(0,16)))}catch(e){}})();
+
+/* JTH_PDP_LOADER: صفحة المنتج بتصميم jothrah.net (للرجوع احذف هذا البلوك) */
+(function(){if(!/\/p\d+\/?$/.test(location.pathname))return;var H=document.documentElement;H.classList.add('jth-pdp-wait');
+var st=document.createElement('style');st.textContent='html.jth-pdp-wait .app-inner>div.md\\:container,html.jth-pdp-wait .app-inner>div.flex.flex-col.bg-gray-100{visibility:hidden!important}';(document.head||H).appendChild(st);
+setTimeout(function(){if(!document.getElementById('jth-pdp'))H.classList.remove('jth-pdp-wait')},8000);
+var s=document.createElement('script');s.src='https://offers.jothrah.com/store/pdp.js?v=1';s.async=true;s.onerror=function(){H.classList.remove('jth-pdp-wait')};(document.head||H).appendChild(s)})();
