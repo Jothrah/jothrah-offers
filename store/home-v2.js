@@ -118,3 +118,6 @@ function mk(){var home=document.getElementById('jth-home');if(!home)return false
  return true}
 if(!mk()){var n=0,iv=setInterval(function(){if(mk()||++n>120)clearInterval(iv)},50);}
 })();
+
+/* JTH_NO_COUPON_POPUP: إيقاف نافذة كوبون JOTH10 مؤقتاً (للرجوع احذف هذا البلوك) */
+(function(){try{sessionStorage.setItem('jth_discount_popup_closed_session_v2','1')}catch(e){}var st=document.createElement('style');st.textContent='#jthp-pop{display:none!important}';document.head.appendChild(st);var n=0,iv=setInterval(function(){var p=document.getElementById('jthp-pop');if(p&&p.classList.contains('is-on')){p.classList.remove('is-on');document.documentElement.style.overflow='';document.body.style.overflow=''}if(++n>40)clearInterval(iv)},250);})();
