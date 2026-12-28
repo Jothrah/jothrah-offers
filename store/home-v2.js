@@ -273,8 +273,8 @@ function hydCards(list,by){list.forEach(function(c){var p=by[+c.getAttribute('da
    var pr=c.querySelector('.j-recent__price');var v=(p.sale_price&&p.is_on_sale)?p.sale_price:p.price;
    if(pr&&v!=null)pr.innerHTML=fmt(v)+'<i class="j-sarx">\u20C1</i>';
    if(p.is_out_of_stock||p.is_available===false)c.classList.add('is-out');})}
-function fetchBy(list){var out={},chunks=[];for(var i=0;i<list.length;i+=40)chunks.push(list.slice(i,i+40));
- return Promise.all(chunks.map(function(ch){return salla.api.product.fetch({source:'selected',source_value:ch}).then(function(r){(r.data||[]).forEach(function(p){out[p.id]=p})})})).then(function(){return out})}
+function fetchBy(list){var out={},seq=Promise.resolve();for(var i=0;i<list.length;i+=15)(function(ch){seq=seq.then(function(){return salla.api.product.fetch({source:'selected',source_value:ch}).then(function(r){(r.data||[]).forEach(function(p){out[p.id]=p})}).catch(function(){})})})(list.slice(i,i+15));
+ return seq.then(function(){return out})}
 function ready(){return window.salla&&salla.api&&salla.api.product}
 function go(){fetchBy(ids).then(function(by){hydCards(cards,by)}).catch(function(){});recent();return true}
 var hn=0,hv=setInterval(function(){if(ready()){clearInterval(hv);go()}else if(++hn>80)clearInterval(hv)},150);
