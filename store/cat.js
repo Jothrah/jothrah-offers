@@ -73,11 +73,16 @@ var st2=document.createElement('style');st2.id='jth-cat-css2';st2.textContent=CS
 
 /* ===== الهيدر والأقسام وفاحص الخطورة وأزرار الترتيب من الموقع القديم ===== */
 if(CID){var CDN='https://offers.jothrah.com/';
- Promise.all([fetch(CDN+'cat/kit.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null}),fetch(CDN+'cat/c/'+CID+'.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null})]).then(function(x){var K=x[0],D=x[1];if(!K||!D)return;
-  var n=0;(function wait(){var box=document.querySelector('.container.has-filters');if(!box){if(++n<200)return setTimeout(wait,60);return}build(K,D,box)})();
+ Promise.all([fetch(CDN+'cat/kit.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null}),fetch(CDN+'cat/c/'+CID+'.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null})]).then(function(x){var K=x[0],D=x[1];if(!K)return;
+  var nt=document.querySelector('h1.category_title');var T=((nt&&nt.textContent)||document.title.split('|')[0]||'').replace(/\s+/g,' ').trim();
+  function es(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  if(!D){D={h:K.hero.replace('<span aria-current="page">المبيدات الزراعية</span>','<span aria-current="page">'+es(T)+'</span>').replace('<h1>المبيدات الزراعية</h1>','<h1>'+es(T)+'</h1>'),hz:false,gen:1}}
+  var crumbs=[].map.call(document.querySelectorAll('salla-breadcrumb a, salla-breadcrumb span, .breadcrumb a'),function(e){return e.textContent}).join(' ');
+  if(D.h.indexOf('data-jhaz')<0&&!/سماد|أسمدة|الأسمدة|بذور|البذور|تربة|محسنات|منظمات النمو|مستلزمات/.test(T+' '+crumbs))D.h+=K.hazh;
+  var n=0;(function wait(){var box=document.querySelector('.container.has-filters');if(!box){if(++n<200)return setTimeout(wait,60);return}build(K,D,box,T)})();
  }).catch(function(){});
 }
-function build(K,D,box){if(document.getElementById('jth-catwp'))return;
+function build(K,D,box,T){if(document.getElementById('jth-catwp'))return;
  H.classList.add('jth-catwp');
  var host=document.createElement('div');host.id='jth-catwp';var R=host.attachShadow({mode:'open'});
  R.innerHTML='<style>'+K.css+'</style><div id="jth-body"><section class="jk j-latest">'+D.h+'</section></div>';
@@ -92,6 +97,7 @@ function build(K,D,box){if(document.getElementById('jth-catwp'))return;
    var v=t[k];return typeof v==='function'?v.bind(t):v}});
  [K.cats,K.haz].forEach(function(c){try{(new Function('document',c))(doc)}catch(e){try{console.warn('jth-cat',e)}catch(z){}}});
  count(R);
+ if(D.gen){var tr=0;(function ic(){if(!LIB){if(++tr<40)setTimeout(ic,250);return}var v=pick(T);var sp=R.querySelector('.jk-hero__ic');if(v&&sp)sp.innerHTML=v})()}
 }
 sortBar();
 /* عدد منتجات القسم من سلة نفسها */
