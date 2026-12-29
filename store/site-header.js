@@ -104,7 +104,7 @@ if(!mk()){var n=0,iv=setInterval(function(){if(mk()||++n>300)clearInterval(iv)},
 (function(){if(!/\/p\d+\/?$/.test(location.pathname))return;var H=document.documentElement;H.classList.add('jth-pdp-wait');
 var st=document.createElement('style');st.textContent='html.jth-pdp-wait .app-inner>div.md\\:container,html.jth-pdp-wait .app-inner>div.flex.flex-col.bg-gray-100{visibility:hidden!important}';(document.head||H).appendChild(st);
 setTimeout(function(){if(!document.getElementById('jth-pdp'))H.classList.remove('jth-pdp-wait')},8000);
-var s=document.createElement('script');s.src='https://offers.jothrah.com/store/pdp.js?v=1';s.async=true;s.onerror=function(){H.classList.remove('jth-pdp-wait')};(document.head||H).appendChild(s)})();
+var s=document.createElement('script');s.src='https://offers.jothrah.com/store/pdp.js?v=2';s.async=true;s.onerror=function(){H.classList.remove('jth-pdp-wait')};(document.head||H).appendChild(s)})();
 
 /* JTH_CAT_LOADER: صفحات التصنيفات بنفس أيقونات وبطاقات الرئيسية (للرجوع احذف هذا البلوك) */
-(function(){if(!/\/c\d+\/?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://offers.jothrah.com/store/cat.js?v=12';s.async=true;(document.head||document.documentElement).appendChild(s)})();
+(function(){if(!/\/c\d+\/?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://offers.jothrah.com/store/cat.js?v=13';s.async=true;(document.head||document.documentElement).appendChild(s)})();

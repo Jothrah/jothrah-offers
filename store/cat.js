@@ -46,6 +46,8 @@ var st=document.createElement('style');st.id='jth-cat-css';st.textContent=CSS;(d
 
 /* ===== 9 منتجات في الصف (نفس الرئيسية) والفلترة في درج جانبي على الكمبيوتر ===== */
 window.__JTH_CATV='3';
+function ready(){H.classList.add('jth-ready');if(document.body)document.body.classList.add('jth-ready')}
+setTimeout(ready,6000);
 var CID=(location.pathname.match(/\/c(\d+)\/?$/)||[])[1];
 var CSS2='@media (min-width:1024px){html.jth-cat .s-products-list-wrapper{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}}'+
 '@media (min-width:1400px){html.jth-cat .s-products-list-wrapper{grid-template-columns:repeat(6,minmax(0,1fr))!important}}'+
@@ -73,7 +75,7 @@ var st2=document.createElement('style');st2.id='jth-cat-css2';st2.textContent=CS
 
 /* ===== الهيدر والأقسام وفاحص الخطورة وأزرار الترتيب من الموقع القديم ===== */
 if(CID){var CDN='https://offers.jothrah.com/';
- Promise.all([fetch(CDN+'cat/kit.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null}),fetch(CDN+'cat/c/'+CID+'.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null})]).then(function(x){var K=x[0],D=x[1];if(!K)return;
+ Promise.all([fetch(CDN+'cat/kit.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null}),fetch(CDN+'cat/c/'+CID+'.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null})]).then(function(x){var K=x[0],D=x[1];if(!K)return ready();
   var nt=document.querySelector('h1.category_title');var T=((nt&&nt.textContent)||document.title.split('|')[0]||'').replace(/\s+/g,' ').trim();
   function es(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   if(D&&D.gen&&!D.h){var PF=D.pf;D=null}
@@ -81,9 +83,9 @@ if(CID){var CDN='https://offers.jothrah.com/';
   if(D.pf)D.h+=D.pf;
   var crumbs=[].map.call(document.querySelectorAll('salla-breadcrumb a, salla-breadcrumb span, .breadcrumb a'),function(e){return e.textContent}).join(' ');
   if(D.gen&&K.hazh&&D.h.indexOf('data-jhaz')<0&&!/سماد|أسمدة|الأسمدة|بذور|البذور|تربة|محسنات|منظمات النمو|مستلزمات|الصحة العامة|منزلي|حشرات البيت/.test(T+' '+crumbs))D.h+=K.hazh;
-  var n=0;(function wait(){var box=document.querySelector('.container.has-filters');if(!box){if(++n<200)return setTimeout(wait,60);return}build(K,D,box,T)})();
- }).catch(function(){});
-}
+  var n=0;(function wait(){var box=document.querySelector('.container.has-filters');if(!box){if(++n<200)return setTimeout(wait,60);return ready()}build(K,D,box,T)})();
+ }).catch(ready);
+}else ready();
 function build(K,D,box,T){if(document.getElementById('jth-catwp'))return;
  H.classList.add('jth-catwp');
  var host=document.createElement('div');host.id='jth-catwp';var R=host.attachShadow({mode:'open'});
@@ -99,7 +101,7 @@ function build(K,D,box,T){if(document.getElementById('jth-catwp'))return;
    if(k==='body')return BODY;if(k==='currentScript')return null;
    var v=t[k];return typeof v==='function'?v.bind(t):v}});
  [K.cats,K.haz,K.pfjs||''].forEach(function(c){try{(new Function('document',c))(doc)}catch(e){try{console.warn('jth-cat',e)}catch(z){}}});
- count(R);
+ count(R);ready();
  R.addEventListener('click',function(e){var a=e.target.closest('a[href^="#jadd-"]');if(!a)return;e.preventDefault();var id=+a.getAttribute('href').slice(6);if(!window.salla||!salla.cart)return;a.style.opacity='.6';salla.cart.addItem({id:id,quantity:1}).catch(function(){}).then(function(){a.style.opacity=''})},true);
  var po=R.querySelector('.jphf-out');if(po&&window.MutationObserver){var PRC={};new MutationObserver(function(){var els=[].slice.call(po.querySelectorAll('[data-pr]'));var need=els.map(function(e){return +e.dataset.pr}).filter(function(i,k,a){return PRC[i]==null&&a.indexOf(i)===k});
    function fill(){els.forEach(function(e){var v=PRC[e.dataset.pr];if(v!=null){var i=e.querySelector('i');e.textContent=v;if(i)e.appendChild(i)}})}
