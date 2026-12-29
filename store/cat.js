@@ -45,10 +45,66 @@ var st=document.createElement('style');st.id='jth-cat-css';st.textContent=CSS;(d
 
 
 /* ===== 9 منتجات في الصف (نفس الرئيسية) والفلترة في درج جانبي على الكمبيوتر ===== */
+window.__JTH_CATV='1';
+var CID=(location.pathname.match(/\/c(\d+)\/?$/)||[])[1];
 var CSS2='@media (min-width:1024px){html.jth-cat .s-products-list-wrapper{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}}'+
-'@media (min-width:1280px){html.jth-cat .s-products-list-wrapper{grid-template-columns:repeat(7,minmax(0,1fr))!important}'+
-'html.jth-cat .s-product-card-entry .s-product-card-content-title a{font-size:14px!important}html.jth-cat .s-product-card-entry .s-product-card-price{font-size:18px!important}html.jth-cat .jth-plus{top:14px;inset-inline-start:14px;width:38px;height:38px;border-radius:12px}}';
+'@media (min-width:1400px){html.jth-cat .s-products-list-wrapper{grid-template-columns:repeat(6,minmax(0,1fr))!important}}'+
+'@media (min-width:1800px){html.jth-cat .s-products-list-wrapper{grid-template-columns:repeat(8,minmax(0,1fr))!important}}'+
+'@media (min-width:1280px){html.jth-cat .s-product-card-entry .s-product-card-content-title a{font-size:14px!important}html.jth-cat .s-product-card-entry .s-product-card-price{font-size:18px!important}html.jth-cat .jth-plus{top:14px;inset-inline-start:14px;width:38px;height:38px;border-radius:12px}}'+
+/* ===== نفس صفحة التصنيف في الموقع القديم ===== */
+'html.jth-catwp .nav-header{display:none!important}'+
+'html.jth-catwp #jth-catwp{display:block;max-width:1760px;margin:22px auto 0;padding:0 20px;box-sizing:border-box}'+
+'@media (min-width:1024px){html.jth-catwp .container.has-filters{max-width:1760px!important;width:100%!important;padding-inline:20px!important;margin-top:18px!important}'+
+'html.jth-catwp .container.has-filters>div{gap:20px!important}html.jth-catwp .container.has-filters .main-content{margin:0!important}'+
+'html.jth-catwp salla-filters.filters-menu{width:250px!important;flex:0 0 250px!important;background:#fff!important;border:1px solid #ece5d3!important;border-radius:16px!important;padding:4px 14px 10px!important;position:sticky!important;top:90px!important;max-height:calc(100vh - 110px)!important;overflow:auto!important;scrollbar-width:thin}'+
+'html.jth-catwp salla-filters.filters-menu::before{content:"تصفية";display:block;font-size:15px;font-weight:800;color:#0B2E1F;padding:10px 0 8px;border-bottom:1px solid #f0ebdd}'+
+'html.jth-catwp .prdoucts-list-filters{margin:0 0 12px!important}}'+
+'html.jth-catwp .s-filters-widget-container{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #f0ebdd!important;border-radius:0!important;padding:10px 0!important;margin:0!important}'+
+'html.jth-catwp .s-filters-widget-container:last-child{border-bottom:0!important}'+
+'html.jth-catwp .s-filters-widget-title{font-size:14px!important;font-weight:800!important;color:#0B2E1F!important;padding:0!important;margin:0!important}'+
+'html.jth-catwp .s-filters-widget-search-input{height:36px!important;border:1px solid #e1dccd!important;border-radius:10px!important;background:#faf8f2!important;margin-top:10px!important;padding:0 12px!important;font-size:13px!important}'+
+'html.jth-catwp .s-filters-label{min-height:32px!important;gap:9px!important;font-size:13.5px!important;color:#2c3b32!important;padding:0!important;margin:0!important;align-items:center!important}'+
+'html.jth-catwp .s-filters-checkbox{width:18px!important;height:18px!important;border-radius:5px!important;border:1.5px solid #c9d2cc!important;accent-color:#0B2E1F;flex:0 0 auto}'+
+'html.jth-catwp .s-filters-checkbox:checked{background-color:#0B2E1F!important;border-color:#0B2E1F!important}'+
+'html.jth-catwp .s-filters-label input:checked~span{font-weight:800!important;color:#0B2E1F!important}'+
+'html.jth-catwp .prdoucts-list-filters select#product-filter,html.jth-catwp .prdoucts-list-filters label[for=product-filter],html.jth-catwp .prdoucts-list-filters .sort-by-wrapper{display:none!important}'+
+'html.jth-catwp .prdoucts-list-filters{justify-content:space-between!important}';
 var st2=document.createElement('style');st2.id='jth-cat-css2';st2.textContent=CSS2;(document.head||H).appendChild(st2);
+
+/* ===== الهيدر والأقسام وفاحص الخطورة وأزرار الترتيب من الموقع القديم ===== */
+if(CID){var CDN='https://offers.jothrah.com/';
+ Promise.all([fetch(CDN+'cat/kit.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null}),fetch(CDN+'cat/c/'+CID+'.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null})]).then(function(x){var K=x[0],D=x[1];if(!K||!D)return;
+  var n=0;(function wait(){var box=document.querySelector('.container.has-filters');if(!box){if(++n<200)return setTimeout(wait,60);return}build(K,D,box)})();
+ }).catch(function(){});
+}
+function build(K,D,box){if(document.getElementById('jth-catwp'))return;
+ H.classList.add('jth-catwp');
+ var host=document.createElement('div');host.id='jth-catwp';var R=host.attachShadow({mode:'open'});
+ R.innerHTML='<style>'+K.css+'</style><div id="jth-body"><section class="jk j-latest">'+D.h+'</section></div>';
+ box.parentNode.insertBefore(host,box);
+ var BODY=R.getElementById('jth-body');
+ var hz=R.querySelector('[data-jhaz]');if(hz)hz.setAttribute('data-src',CDN+'cat/haz.json?v='+window.__JTH_CATV);
+ var doc=new Proxy(document,{get:function(t,k){
+   if(k==='querySelector')return function(s){return R.querySelector(s)};
+   if(k==='querySelectorAll')return function(s){return R.querySelectorAll(s)};
+   if(k==='getElementById')return function(i){return R.getElementById(i)};
+   if(k==='body')return BODY;if(k==='currentScript')return null;
+   var v=t[k];return typeof v==='function'?v.bind(t):v}});
+ [K.cats,K.haz].forEach(function(c){try{(new Function('document',c))(doc)}catch(e){try{console.warn('jth-cat',e)}catch(z){}}});
+ count(R);sortBar();
+}
+/* عدد منتجات القسم من سلة نفسها */
+function count(R){var b=R.querySelector('.jk-hero__chips li b');if(!b||!window.salla||!salla.api)return;b.textContent='…';var tot=0,pg=0;
+ function next(r){tot+=(r.data||[]).length;pg++;if(r.cursor&&r.cursor.next&&pg<40)return salla.api.request(r.cursor.next.replace(/^https?:\/\/[^/]+\/store\/v1\//,'')).then(next);b.textContent=tot}
+ salla.api.product.fetch({source:'categories',source_value:[+CID]}).then(next).catch(function(){b.textContent=''})}
+/* أزرار الترتيب (نفس الموقع القديم) وتشغّل ترتيب سلة الأصلي */
+function sortBar(){var n=0;(function w(){var row=document.querySelector('.prdoucts-list-filters'),sel=document.getElementById('product-filter');if(!row||!sel){if(++n<100)return setTimeout(w,100);return}if(row.querySelector('#jth-sort'))return;
+ var h=document.createElement('div');h.id='jth-sort';var S=h.attachShadow({mode:'open'});
+ var B=[['ourSuggest','الأحدث'],['priceFromLowToTop','الأقل سعراً'],['priceFromTopToLow','الأعلى سعراً'],['bestSell','الأكثر طلباً']];
+ S.innerHTML='<style>:host{display:block;margin-inline-start:auto;direction:rtl;font-family:JSAR,"IBM Plex Sans Arabic",Tahoma,sans-serif}.s{display:inline-flex;gap:4px;padding:4px;background:#f4f1ea;border:1px solid #e6dfcb;border-radius:12px;overflow-x:auto;scrollbar-width:none;max-width:100%}.s::-webkit-scrollbar{display:none}button{flex:0 0 auto;height:32px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;background:none;font:inherit;font-size:13px;font-weight:700;color:#3f4f45;cursor:pointer;line-height:1}button:hover{background:#fff;color:#0B2E1F}button.on{background:#0B2E1F;color:#fff}@media (max-width:640px){button{height:30px;padding:0 11px;font-size:12.5px}}</style><div class="s" role="group" aria-label="الترتيب">'+B.map(function(x){return '<button type="button" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+ function mark(){[].forEach.call(S.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.v===(sel.value||'ourSuggest'))})}
+ S.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel.value=b.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));mark()});
+ row.appendChild(h);mark()})()}
 
 /* + فوق الصورة: يضغط زر الإضافة الأصلي حق سلة */
 function plus(){[].forEach.call(document.querySelectorAll('.s-product-card-entry'),function(c){if(c.querySelector('.jth-plus'))return;var im=c.querySelector('.s-product-card-image');var bt=c.querySelector('.s-product-card-content-footer button');if(!im||!bt)return;
