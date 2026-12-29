@@ -10,7 +10,7 @@ var CSS=''+
 'html.jth-cat .jcat a{flex:0 0 auto!important;min-width:96px!important;min-height:0!important;background:none!important;border:0!important;border-radius:12px!important;box-shadow:none!important;padding:6px 6px 4px!important;gap:6px!important}'+
 'html.jth-cat .jcat a:hover{box-shadow:none!important}'+
 'html.jth-cat .jcat i{width:64px!important;height:64px!important;border-radius:50%!important;background:radial-gradient(circle at 50% 38%,#fff 0%,#fbf6e8 72%)!important;box-shadow:inset 0 0 0 1px #e9dfc2;transition:transform .2s,box-shadow .2s}'+
-'html.jth-cat .jcat i svg{width:80%!important;height:80%!important;overflow:visible}'+
+'html.jth-cat .jcat i svg{width:80%!important;height:80%!important;overflow:visible}html.jth-cat .jcat i svg *{transform-box:view-box;transform-origin:0 0}'+
 'html.jth-cat .jcat a:hover i{transform:translateY(-3px);box-shadow:inset 0 0 0 1.6px #E2B64C,0 9px 16px -11px rgba(11,46,31,.55)}'+
 'html.jth-cat .jcat span{font-size:13.5px!important;font-weight:700!important;color:#0B2E1F!important;line-height:1.35!important;max-width:110px}'+
 'html.jth-cat .jcat a:hover span{color:#8a6417!important}'+
