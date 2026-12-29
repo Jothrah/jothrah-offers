@@ -48,11 +48,11 @@ var PR={
 1485223047:['كودافول P54 فوسفور سائل','سائل 1 لتر','codafol-p54-1l-jothrah-300x300.jpg','/ar/codafol-p54-1l/p1485223047']
 };
 var SP=[
-{k:'home',t:'البيت',img:'jz-space-home-1024x614.jpg',sub:'المطبخ والحمامات وغرف النوم',p:[
+{k:'home',c:'BAYT5',t:'البيت',img:'jz-space-home-1024x614.jpg',sub:'المطبخ والحمامات وغرف النوم',p:[
  {t:'الصراصير',ic:'roach',id:1926502256},{t:'النمل',ic:'ant',id:1133334511},{t:'البعوض والذباب',ic:'mosq',id:1777995286},{t:'بق الفراش',ic:'bed',id:1597664759}]},
-{k:'garden',t:'حديقة البيت',img:'jz-space-garden-1024x683.jpg',sub:'الزرع والنخل وأشجار البيت',p:[
+{k:'garden',c:'HADIQA5',t:'حديقة البيت',img:'jz-space-garden-1024x683.jpg',sub:'الزرع والنخل وأشجار البيت',p:[
  {t:'تنشيط الجذور',ic:'root',id:338904790},{t:'تحسين التربة',ic:'soil',id:904068791},{t:'نمو وخضرة',ic:'grow',id:1778809412},{t:'نقص الكالسيوم',ic:'drop',id:220528420}]},
-{k:'farm',t:'البيت المحمي والمزرعة',img:'jz-space-farm-1024x678.jpg',sub:'عبوات أكبر للمساحات الواسعة',p:[
+{k:'farm',c:'MAZRAA5',t:'البيت المحمي والمزرعة',img:'jz-space-farm-1024x678.jpg',sub:'عبوات أكبر للمساحات الواسعة',p:[
  {t:'الحشرات',ic:'bug',id:1368669361},{t:'الجذور',ic:'root',id:1613425128},{t:'الإزهار والعقد',ic:'flower',id:1099909291},{t:'تغذية ورقية',ic:'leaf',id:1039599849}]}
 ];
 var CSS=':host{all:initial;display:block;direction:rtl;font-family:JSAR,"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#1b2a22;--ink:#0B2E1F;--leaf:#005430;--gold:#E2B64C;--line:#e3e9e4;--soft:#f4f7f3}'+
@@ -85,7 +85,7 @@ var CSS=':host{all:initial;display:block;direction:rtl;font-family:JSAR,"IBM Ple
 '.ad{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;font-weight:800;line-height:1;white-space:nowrap}'+
 '.ad svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
 '.ad:hover{background:var(--leaf)}.ad.busy{opacity:.6;pointer-events:none}.ad.ok{background:#1f7a4a}.ad[disabled]{opacity:.45;pointer-events:none}'+
-'.nt{margin:10px 0 0;font-size:12px;color:#4a5b51}'+
+'.nt{margin:10px 0 0;font-size:12px;color:#4a5b51}.tot s{display:block;font-size:13px;color:#6b7c72;line-height:1.2}.tot s:empty{display:none}.off{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;line-height:1;margin-right:6px;vertical-align:middle}.hint{display:block;font-size:12px;color:#8a5a00;font-weight:700;line-height:1.3;margin-top:2px}.hint:empty{display:none}'+
 '@media (max-width:900px){.box{padding:16px 12px;border-radius:20px}.hd{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:12px}.hd h2{font-size:22px}.hd p{font-size:13px;margin-top:2px}'+
 '.tabs{overflow-x:auto;scrollbar-width:none;padding:4px}.tabs::-webkit-scrollbar{display:none}.tab{flex:1 0 auto;height:34px;padding:0 10px;font-size:13px}'+
 '.bd{grid-template-columns:minmax(0,1fr);gap:10px}.sc{min-height:0;height:130px;border-radius:14px}.cap{right:12px;left:12px;bottom:10px}.cap small{height:21px;font-size:11.5px;margin-bottom:4px}.cap b{font-size:17px}.cap span{font-size:12px}'+
@@ -100,13 +100,16 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function build(host){
  var R=host.attachShadow({mode:'open'});
  var TICK='<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg>';
- R.innerHTML='<style>'+CSS+'</style><div class="box"><div class="hd"><div><h2>جهّز مكانك</h2><p>باقة جاهزة لمكانك، تضيفها للسلة بضغطة وحدة</p></div><div class="tabs" role="tablist">'+
-  SP.map(function(s,i){return '<button type="button" class="tab'+(i?'':' on')+'" data-t="'+i+'" role="tab">'+s.t+'</button>'}).join('')+'</div></div><div class="bd"><div class="sc"><img alt="" loading="lazy"><div class="cap"><small></small><b></b><span></span></div></div><div class="sd"><div class="st"><b></b><span>شيل اللي ما تحتاجه</span></div><div class="list"></div><div class="ft"><div class="tot"><small>مجموع الباقة</small><b></b></div><button type="button" class="ad" data-add>'+CART+'<span>أضف الباقة للسلة</span></button></div><p class="nt">كل منتج يستخدم لحاله حسب تعليمات العبوة.</p></div></div></div>';
+ R.innerHTML='<style>'+CSS+'</style><div class="box"><div class="hd"><div><h2>جهّز مكانك</h2><p>باقة جاهزة لمكانك بخصم 5%، تضيفها للسلة بضغطة وحدة</p></div><div class="tabs" role="tablist">'+
+  SP.map(function(s,i){return '<button type="button" class="tab'+(i?'':' on')+'" data-t="'+i+'" role="tab">'+s.t+'</button>'}).join('')+'</div></div><div class="bd"><div class="sc"><img alt="" loading="lazy"><div class="cap"><small></small><b></b><span></span></div></div><div class="sd"><div class="st"><b></b><span>شيل اللي ما تحتاجه</span></div><div class="list"></div><div class="ft"><div class="tot"><small>سعر الباقة</small><s></s><b></b><span class="hint"></span></div><button type="button" class="ad" data-add>'+CART+'<span>أضف الباقة للسلة</span></button></div><p class="nt">كل منتج يستخدم لحاله حسب تعليمات العبوة.</p></div></div></div>';
  var S=0,OFF={};
  function cur(){return SP[S].p.filter(function(p){return !OFF[S+':'+p.id]})}
  function total(){var t=0,ok=true;cur().forEach(function(p){var v=PRICE[p.id];if(v==null)ok=false;else t+=v});return ok?Math.round(t*100)/100:null}
- function foot(){var c=cur(),t=total();R.querySelector('.tot b').innerHTML=t!=null?t+'<span class="s">⃁</span>':'';
-  R.querySelector('.cap small').textContent=c.length+' منتجات';R.querySelector('.st b').textContent='باقة '+SP[S].t+' ('+c.length+' من '+SP[S].p.length+')';
+ function full(){return cur().length===SP[S].p.length}
+ function foot(){var c=cur(),t=total(),f=full();var q=function(v){return Math.round(v*100)/100+'<span class="s">⃁</span>'};
+  R.querySelector('.tot s').innerHTML=(t!=null&&f)?q(t):'';R.querySelector('.tot b').innerHTML=t!=null?(f?q(t*0.95)+'<span class="off">خصم 5%</span>':q(t)):'';
+  R.querySelector('.hint').textContent=f?'':'خصم 5% لما تاخذ الباقة كاملة';
+  R.querySelector('.cap small').textContent='خصم 5% على الباقة';R.querySelector('.st b').textContent='باقة '+SP[S].t+' ('+c.length+' من '+SP[S].p.length+')';
   var ad=R.querySelector('[data-add]');if(c.length)ad.removeAttribute('disabled');else ad.setAttribute('disabled','')}
  function draw(){var s=SP[S];R.querySelector('.sc img').src=A+s.img;R.querySelector('.cap b').textContent=s.t;R.querySelector('.cap span').textContent=s.sub;
   R.querySelectorAll('.tab').forEach(function(b,i){b.classList.toggle('on',i===S);b.setAttribute('aria-selected',i===S)});
@@ -117,7 +120,7 @@ function build(host){
   if(e.target.closest('a'))return;
   var g=e.target.closest('[data-tg]');if(g){var k=S+':'+g.dataset.tg;OFF[k]=!OFF[k];g.classList.toggle('on',!OFF[k]);g.setAttribute('aria-checked',!OFF[k]);foot();return}
   var a=e.target.closest('[data-add]');if(a){var c=cur();if(!c.length)return;if(!window.salla||!salla.cart){location.href='/ar/cart';return}a.classList.add('busy');var sp=a.querySelector('span');sp.textContent='جاري الإضافة…';
-   c.reduce(function(p,x){return p.then(function(){return salla.cart.addItem({id:x.id,quantity:1}).catch(function(){})})},Promise.resolve()).then(function(){a.classList.remove('busy');a.classList.add('ok');sp.textContent='انضافت للسلة';setTimeout(function(){a.classList.remove('ok');sp.textContent='أضف الباقة للسلة'},2200)})}});
+   var f=full(),code=SP[S].c;c.reduce(function(p,x){return p.then(function(){return salla.cart.addItem({id:x.id,quantity:1}).catch(function(){})})},Promise.resolve()).then(function(){return f&&salla.cart.addCoupon?salla.cart.addCoupon(code).catch(function(){}):null}).then(function(){a.classList.remove('busy');a.classList.add('ok');sp.textContent='انضافت للسلة';if(f){setTimeout(function(){location.href='/'+((location.pathname.match(/^\/(ar|en)/)||[])[1]||'ar')+'/cart'},700);return}setTimeout(function(){a.classList.remove('ok');sp.textContent='أضف الباقة للسلة'},2200)})}});
  R.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&e.target.matches('[data-tg]')){e.preventDefault();e.target.click()}});
  draw();
  (function prices(n){if(!window.salla||!salla.api||!salla.api.product){if(n<60)setTimeout(function(){prices(n+1)},250);return}
