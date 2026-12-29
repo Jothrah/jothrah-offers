@@ -45,20 +45,10 @@ var st=document.createElement('style');st.id='jth-cat-css';st.textContent=CSS;(d
 
 
 /* ===== 9 منتجات في الصف (نفس الرئيسية) والفلترة في درج جانبي على الكمبيوتر ===== */
-var CSS2='@media (min-width:1024px){'+
-'html.jth-cat .container.has-filters salla-filters.filters-menu{display:none!important}'+
-'html.jth-cat.jth-flt-open .container.has-filters salla-filters.filters-menu{display:block!important;position:fixed!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:340px!important;max-width:90vw!important;height:100vh!important;overflow-y:auto!important;background:#fff!important;z-index:100001!important;padding:58px 16px 20px!important;box-shadow:-10px 0 40px rgba(11,46,31,.25)!important;margin:0!important}'+
-'html.jth-cat .jth-flt-x{display:none}html.jth-cat.jth-flt-open .jth-flt-x{display:flex;position:fixed;top:12px;right:290px;z-index:100002;width:36px;height:36px;border-radius:10px;border:1px solid #e3e9e4;background:#fff;color:#0B2E1F;align-items:center;justify-content:center;font-size:20px;line-height:1;cursor:pointer}'+
-'html.jth-cat.jth-flt-open .jth-flt-ov{display:block}html.jth-cat .jth-flt-ov{display:none;position:fixed;inset:0;background:rgba(11,46,31,.35);z-index:100000}'+
-'html.jth-cat .container.has-filters .main-content{margin:0!important;width:100%!important}'+
-'html.jth-cat .container.has-filters a.filters-trigger{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:40px!important;padding:0 18px!important;border-radius:12px!important;background:#0B2E1F!important;color:#fff!important;font-size:14px!important;font-weight:700!important;line-height:1!important;width:auto!important;flex:0 0 auto!important;max-width:max-content!important}'+
-'html.jth-cat .s-products-list-wrapper{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}}'+
-'@media (min-width:1280px){html.jth-cat .s-products-list-wrapper{grid-template-columns:repeat(9,minmax(0,1fr))!important}'+
+var CSS2='@media (min-width:1024px){html.jth-cat .s-products-list-wrapper{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}}'+
+'@media (min-width:1280px){html.jth-cat .s-products-list-wrapper{grid-template-columns:repeat(7,minmax(0,1fr))!important}'+
 'html.jth-cat .s-product-card-entry .s-product-card-content-title a{font-size:14px!important}html.jth-cat .s-product-card-entry .s-product-card-price{font-size:18px!important}html.jth-cat .jth-plus{top:14px;inset-inline-start:14px;width:38px;height:38px;border-radius:12px}}';
 var st2=document.createElement('style');st2.id='jth-cat-css2';st2.textContent=CSS2;(document.head||H).appendChild(st2);
-function fltOpen(on){H.classList.toggle('jth-flt-open',on);if(on&&!document.querySelector('.jth-flt-ov')){var ov=document.createElement('div');ov.className='jth-flt-ov';ov.onclick=function(){fltOpen(false)};var x=document.createElement('button');x.type='button';x.className='jth-flt-x';x.setAttribute('aria-label','إغلاق');x.innerHTML='&times;';x.onclick=function(){fltOpen(false)};document.body.appendChild(ov);document.body.appendChild(x)}}
-document.addEventListener('click',function(e){if(innerWidth<1024)return;var t=e.target.closest&&e.target.closest('a.filters-trigger');if(!t)return;e.preventDefault();e.stopPropagation();fltOpen(!H.classList.contains('jth-flt-open'))},true);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')fltOpen(false)});
 
 /* + فوق الصورة: يضغط زر الإضافة الأصلي حق سلة */
 function plus(){[].forEach.call(document.querySelectorAll('.s-product-card-entry'),function(c){if(c.querySelector('.jth-plus'))return;var im=c.querySelector('.s-product-card-image');var bt=c.querySelector('.s-product-card-content-footer button');if(!im||!bt)return;
