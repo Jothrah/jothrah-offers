@@ -84,13 +84,13 @@ var CSS=':host{all:initial;display:block;direction:rtl;font-family:JSAR,"IBM Ple
 '.chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 14px 0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;line-height:1;white-space:nowrap}'+
 '.chip svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}'+
 '.chip.on{background:var(--ink);border-color:var(--ink);color:var(--gold)}'+
-'.list{display:flex;flex-direction:column;gap:8px}'+
+'.list{display:flex;flex-direction:column;gap:8px;min-height:262px}'+
 '.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}'+
 '.th{width:64px;height:64px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}.th img{width:100%;height:100%;object-fit:contain}'+
 '.nm{display:block;font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.nm:hover{text-decoration:underline}'+
 '.ht{display:block;margin-top:2px;font-size:12.5px;color:#4a5b51}'+
 '.ac{display:flex;align-items:center;gap:10px}'+
-'.pr{font-size:17px;font-weight:800;color:var(--ink);white-space:nowrap}.pr .s{font-family:JSAR,sans-serif;font-weight:700;margin-right:3px}'+
+'.pr{font-size:17px;font-weight:800;color:var(--ink);white-space:nowrap}.pr .s{font-family:JSAR,sans-serif;font-weight:700;margin-right:4px}'+
 '.ad{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-width:92px;padding:0 14px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;line-height:1}'+
 '.ad svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
 '.ad:hover{background:var(--leaf)}.ad.busy{opacity:.6;pointer-events:none}.ad.ok{background:#1f7a4a}'+
@@ -99,8 +99,8 @@ var CSS=':host{all:initial;display:block;direction:rtl;font-family:JSAR,"IBM Ple
 '.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:1 0 auto;height:36px;padding:0 12px;font-size:13.5px}'+
 '.bd{grid-template-columns:1fr;gap:14px}.sc{min-height:0;height:150px;border-radius:14px}.cap{right:14px;left:14px;bottom:12px}.cap b{font-size:18px}.cap span{font-size:12.5px}'+
 '.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 12px;padding:0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{height:38px;font-size:13.5px}'+
-'.it{grid-template-columns:56px minmax(0,1fr);row-gap:8px;padding:8px}.th{width:56px;height:56px}.nm{font-size:14px}'+
-'.ac{grid-column:1/-1;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}.ad{height:36px;min-width:110px}}';
+'.list{min-height:0}.it{grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:7px 8px}.th{width:52px;height:52px;border-radius:8px}.nm{font-size:13.5px}.ht{font-size:12px}'+
+'.ac{flex-direction:column;align-items:stretch;gap:5px}.pr{font-size:15px;text-align:center}.ad{height:32px;min-width:74px;padding:0 10px;font-size:13px}.ad svg{width:14px;height:14px}}';
 var CART='<svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
 var PRICE={};
 function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
