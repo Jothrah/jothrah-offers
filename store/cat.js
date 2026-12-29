@@ -78,7 +78,7 @@ if(CID){var CDN='https://offers.jothrah.com/';
   function es(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   if(!D){D={h:K.hero.replace('<span aria-current="page">المبيدات الزراعية</span>','<span aria-current="page">'+es(T)+'</span>').replace('<h1>المبيدات الزراعية</h1>','<h1>'+es(T)+'</h1>'),hz:false,gen:1}}
   var crumbs=[].map.call(document.querySelectorAll('salla-breadcrumb a, salla-breadcrumb span, .breadcrumb a'),function(e){return e.textContent}).join(' ');
-  if(K.hazh&&D.h.indexOf('data-jhaz')<0&&!/سماد|أسمدة|الأسمدة|بذور|البذور|تربة|محسنات|منظمات النمو|مستلزمات/.test(T+' '+crumbs))D.h+=K.hazh;
+  if(D.gen&&K.hazh&&D.h.indexOf('data-jhaz')<0&&!/سماد|أسمدة|الأسمدة|بذور|البذور|تربة|محسنات|منظمات النمو|مستلزمات|الصحة العامة|منزلي|حشرات البيت/.test(T+' '+crumbs))D.h+=K.hazh;
   var n=0;(function wait(){var box=document.querySelector('.container.has-filters');if(!box){if(++n<200)return setTimeout(wait,60);return}build(K,D,box,T)})();
  }).catch(function(){});
 }
