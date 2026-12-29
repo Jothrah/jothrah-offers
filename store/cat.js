@@ -45,7 +45,7 @@ var st=document.createElement('style');st.id='jth-cat-css';st.textContent=CSS;(d
 
 
 /* ===== 9 منتجات في الصف (نفس الرئيسية) والفلترة في درج جانبي على الكمبيوتر ===== */
-window.__JTH_CATV='2';
+window.__JTH_CATV='3';
 var CID=(location.pathname.match(/\/c(\d+)\/?$/)||[])[1];
 var CSS2='@media (min-width:1024px){html.jth-cat .s-products-list-wrapper{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}}'+
 '@media (min-width:1400px){html.jth-cat .s-products-list-wrapper{grid-template-columns:repeat(6,minmax(0,1fr))!important}}'+
@@ -76,7 +76,9 @@ if(CID){var CDN='https://offers.jothrah.com/';
  Promise.all([fetch(CDN+'cat/kit.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null}),fetch(CDN+'cat/c/'+CID+'.json?v='+window.__JTH_CATV).then(function(r){return r.ok?r.json():null})]).then(function(x){var K=x[0],D=x[1];if(!K)return;
   var nt=document.querySelector('h1.category_title');var T=((nt&&nt.textContent)||document.title.split('|')[0]||'').replace(/\s+/g,' ').trim();
   function es(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  if(!D){D={h:K.hero.replace('<span aria-current="page">المبيدات الزراعية</span>','<span aria-current="page">'+es(T)+'</span>').replace('<h1>المبيدات الزراعية</h1>','<h1>'+es(T)+'</h1>'),hz:false,gen:1}}
+  if(D&&D.gen&&!D.h){var PF=D.pf;D=null}
+  if(!D){D={h:K.hero.replace('<span aria-current="page">المبيدات الزراعية</span>','<span aria-current="page">'+es(T)+'</span>').replace('<h1>المبيدات الزراعية</h1>','<h1>'+es(T)+'</h1>'),hz:false,gen:1,pf:typeof PF!=='undefined'?PF:''}}
+  if(D.pf)D.h+=D.pf;
   var crumbs=[].map.call(document.querySelectorAll('salla-breadcrumb a, salla-breadcrumb span, .breadcrumb a'),function(e){return e.textContent}).join(' ');
   if(D.gen&&K.hazh&&D.h.indexOf('data-jhaz')<0&&!/سماد|أسمدة|الأسمدة|بذور|البذور|تربة|محسنات|منظمات النمو|مستلزمات|الصحة العامة|منزلي|حشرات البيت/.test(T+' '+crumbs))D.h+=K.hazh;
   var n=0;(function wait(){var box=document.querySelector('.container.has-filters');if(!box){if(++n<200)return setTimeout(wait,60);return}build(K,D,box,T)})();
@@ -96,8 +98,12 @@ function build(K,D,box,T){if(document.getElementById('jth-catwp'))return;
    if(k==='getElementById')return function(i){return R.getElementById(i)};
    if(k==='body')return BODY;if(k==='currentScript')return null;
    var v=t[k];return typeof v==='function'?v.bind(t):v}});
- [K.cats,K.haz].forEach(function(c){try{(new Function('document',c))(doc)}catch(e){try{console.warn('jth-cat',e)}catch(z){}}});
+ [K.cats,K.haz,K.pfjs||''].forEach(function(c){try{(new Function('document',c))(doc)}catch(e){try{console.warn('jth-cat',e)}catch(z){}}});
  count(R);
+ R.addEventListener('click',function(e){var a=e.target.closest('a[href^="#jadd-"]');if(!a)return;e.preventDefault();var id=+a.getAttribute('href').slice(6);if(!window.salla||!salla.cart)return;a.style.opacity='.6';salla.cart.addItem({id:id,quantity:1}).catch(function(){}).then(function(){a.style.opacity=''})},true);
+ var po=R.querySelector('.jphf-out');if(po&&window.MutationObserver){var PRC={};new MutationObserver(function(){var els=[].slice.call(po.querySelectorAll('[data-pr]'));var need=els.map(function(e){return +e.dataset.pr}).filter(function(i,k,a){return PRC[i]==null&&a.indexOf(i)===k});
+   function fill(){els.forEach(function(e){var v=PRC[e.dataset.pr];if(v!=null){var i=e.querySelector('i');e.textContent=v;if(i)e.appendChild(i)}})}
+   if(!need.length||!window.salla)return fill();salla.api.product.fetch({source:'selected',source_value:need.slice(0,30)}).then(function(r){(r.data||[]).forEach(function(x){var v=x.price&&x.price.amount!=null?x.price.amount:x.price;if(v!=null)PRC[x.id]=Math.round(+v*100)/100});fill()}).catch(function(){})}).observe(po,{childList:true})}
  if(D.gen){var tr=0;(function ic(){if(!LIB){if(++tr<40)setTimeout(ic,250);return}var v=pick(T);var sp=R.querySelector('.jk-hero__ic');if(v&&sp)sp.innerHTML=v})()}
 }
 sortBar();
