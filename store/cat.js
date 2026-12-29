@@ -53,7 +53,7 @@ var CSS2='@media (min-width:1024px){html.jth-cat .s-products-list-wrapper{displa
 '@media (min-width:1280px){html.jth-cat .s-product-card-entry .s-product-card-content-title a{font-size:14px!important}html.jth-cat .s-product-card-entry .s-product-card-price{font-size:18px!important}html.jth-cat .jth-plus{top:14px;inset-inline-start:14px;width:38px;height:38px;border-radius:12px}}'+
 /* ===== نفس صفحة التصنيف في الموقع القديم ===== */
 'html.jth-catwp .nav-header{display:none!important}'+
-'html.jth-catwp #jth-catwp{display:block;max-width:1760px;margin:22px auto 0;padding:0 20px;box-sizing:border-box}'+
+'html.jth-catwp #jth-catwp{display:block;width:100%;max-width:1760px;margin:22px auto 0;padding:0 20px;box-sizing:border-box}'+
 '@media (min-width:1024px){html.jth-catwp .container.has-filters{max-width:1760px!important;width:100%!important;padding-inline:20px!important;margin-top:18px!important}'+
 'html.jth-catwp .container.has-filters>div{gap:20px!important}html.jth-catwp .container.has-filters .main-content{margin:0!important}'+
 'html.jth-catwp salla-filters.filters-menu{width:250px!important;flex:0 0 250px!important;background:#fff!important;border:1px solid #ece5d3!important;border-radius:16px!important;padding:4px 14px 10px!important;position:sticky!important;top:90px!important;max-height:calc(100vh - 110px)!important;overflow:auto!important;scrollbar-width:thin}'+
