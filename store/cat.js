@@ -45,7 +45,7 @@ var st=document.createElement('style');st.id='jth-cat-css';st.textContent=CSS;(d
 
 
 /* ===== 9 منتجات في الصف (نفس الرئيسية) والفلترة في درج جانبي على الكمبيوتر ===== */
-window.__JTH_CATV='1';
+window.__JTH_CATV='2';
 var CID=(location.pathname.match(/\/c(\d+)\/?$/)||[])[1];
 var CSS2='@media (min-width:1024px){html.jth-cat .s-products-list-wrapper{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}}'+
 '@media (min-width:1400px){html.jth-cat .s-products-list-wrapper{grid-template-columns:repeat(6,minmax(0,1fr))!important}}'+
@@ -78,7 +78,7 @@ if(CID){var CDN='https://offers.jothrah.com/';
   function es(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   if(!D){D={h:K.hero.replace('<span aria-current="page">المبيدات الزراعية</span>','<span aria-current="page">'+es(T)+'</span>').replace('<h1>المبيدات الزراعية</h1>','<h1>'+es(T)+'</h1>'),hz:false,gen:1}}
   var crumbs=[].map.call(document.querySelectorAll('salla-breadcrumb a, salla-breadcrumb span, .breadcrumb a'),function(e){return e.textContent}).join(' ');
-  if(D.h.indexOf('data-jhaz')<0&&!/سماد|أسمدة|الأسمدة|بذور|البذور|تربة|محسنات|منظمات النمو|مستلزمات/.test(T+' '+crumbs))D.h+=K.hazh;
+  if(K.hazh&&D.h.indexOf('data-jhaz')<0&&!/سماد|أسمدة|الأسمدة|بذور|البذور|تربة|محسنات|منظمات النمو|مستلزمات/.test(T+' '+crumbs))D.h+=K.hazh;
   var n=0;(function wait(){var box=document.querySelector('.container.has-filters');if(!box){if(++n<200)return setTimeout(wait,60);return}build(K,D,box,T)})();
  }).catch(function(){});
 }
