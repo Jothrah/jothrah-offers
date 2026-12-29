@@ -87,6 +87,7 @@ function build(K,D,box,T){if(document.getElementById('jth-catwp'))return;
  var host=document.createElement('div');host.id='jth-catwp';var R=host.attachShadow({mode:'open'});
  R.innerHTML='<style>'+K.css+'</style><div id="jth-body"><section class="jk j-latest">'+D.h+'</section></div>';
  box.parentNode.insertBefore(host,box);
+ var cn=R.querySelector('nav.jk-cats');if(cn&&cn.querySelectorAll('.jk-cat').length<2)cn.remove();
  var BODY=R.getElementById('jth-body');
  var hz=R.querySelector('[data-jhaz]');if(hz)hz.setAttribute('data-src',CDN+'cat/haz.json?v='+window.__JTH_CATV);
  var doc=new Proxy(document,{get:function(t,k){
