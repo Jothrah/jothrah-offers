@@ -107,4 +107,4 @@ setTimeout(function(){if(!document.getElementById('jth-pdp'))H.classList.remove(
 var s=document.createElement('script');s.src='https://offers.jothrah.com/store/pdp.js?v=1';s.async=true;s.onerror=function(){H.classList.remove('jth-pdp-wait')};(document.head||H).appendChild(s)})();
 
 /* JTH_CAT_LOADER: صفحات التصنيفات بنفس أيقونات وبطاقات الرئيسية (للرجوع احذف هذا البلوك) */
-(function(){if(!/\/c\d+\/?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://offers.jothrah.com/store/cat.js?v=6';s.async=true;(document.head||document.documentElement).appendChild(s)})();
+(function(){if(!/\/c\d+\/?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://offers.jothrah.com/store/cat.js?v=7';s.async=true;(document.head||document.documentElement).appendChild(s)})();

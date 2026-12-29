@@ -54,21 +54,21 @@ var CSS2='@media (min-width:1024px){html.jth-cat .s-products-list-wrapper{displa
 /* ===== نفس صفحة التصنيف في الموقع القديم ===== */
 'html.jth-catwp .nav-header{display:none!important}'+
 'html.jth-catwp #jth-catwp{display:block;width:100%;max-width:1760px;margin:22px auto 0;padding:0 20px;box-sizing:border-box}'+
-'@media (min-width:1024px){html.jth-catwp .container.has-filters{max-width:1760px!important;width:100%!important;padding-inline:20px!important;margin-top:18px!important}'+
-'html.jth-catwp .container.has-filters>div{gap:20px!important}html.jth-catwp .container.has-filters .main-content{margin:0!important}'+
-'html.jth-catwp salla-filters.filters-menu{width:250px!important;flex:0 0 250px!important;background:#fff!important;border:1px solid #ece5d3!important;border-radius:16px!important;padding:4px 14px 10px!important;position:sticky!important;top:90px!important;max-height:calc(100vh - 110px)!important;overflow:auto!important;scrollbar-width:thin}'+
-'html.jth-catwp salla-filters.filters-menu::before{content:"تصفية";display:block;font-size:18px;font-weight:800;color:#000;padding:10px 0 8px;border-bottom:1px solid #f0ebdd}'+
-'html.jth-catwp .prdoucts-list-filters{margin:0 0 12px!important}}'+
-'html.jth-catwp .s-filters-widget-container{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #f0ebdd!important;border-radius:0!important;padding:10px 0!important;margin:0!important}'+
-'html.jth-catwp .s-filters-widget-container:last-child{border-bottom:0!important}'+
-'html.jth-catwp .s-filters-widget-title{display:flex!important;align-items:center!important;justify-content:space-between!important;background:#0B2E1F!important;color:#fff!important;font-size:14.5px!important;font-weight:800!important;line-height:1!important;padding:0 12px!important;height:40px!important;margin:0!important;border-radius:10px!important;cursor:pointer}'+'html.jth-catwp .s-filters-widget-title *{color:#fff!important}'+'html.jth-catwp .s-filters-widget-plusminus::before,html.jth-catwp .s-filters-widget-plusminus::after{background-color:#E2B64C!important}'+'html.jth-catwp .s-filters-option-name{color:#1b2a22!important;font-weight:600!important}'+
-'html.jth-catwp .s-filters-widget-search-input{height:36px!important;border:1px solid #e1dccd!important;border-radius:10px!important;background:#faf8f2!important;margin-top:10px!important;padding:0 12px!important;font-size:13px!important}'+
-'html.jth-catwp .s-filters-label{min-height:32px!important;gap:9px!important;font-size:13.5px!important;color:#2c3b32!important;padding:0!important;margin:0!important;align-items:center!important}'+
-'html.jth-catwp .s-filters-checkbox{width:18px!important;height:18px!important;border-radius:5px!important;border:1.5px solid #c9d2cc!important;accent-color:#0B2E1F;flex:0 0 auto}'+
-'html.jth-catwp .s-filters-checkbox:checked{background-color:#0B2E1F!important;border-color:#0B2E1F!important}'+
-'html.jth-catwp .s-filters-label input:checked~span{font-weight:800!important;color:#0B2E1F!important}'+
-'html.jth-catwp .prdoucts-list-filters select#product-filter,html.jth-catwp .prdoucts-list-filters label[for=product-filter],html.jth-catwp .prdoucts-list-filters .sort-by-wrapper{display:none!important}'+
-'html.jth-catwp .prdoucts-list-filters{justify-content:space-between!important}';
+'@media (min-width:1024px){html.jth-cat .container.has-filters{max-width:1760px!important;width:100%!important;padding-inline:20px!important;margin-top:18px!important}'+
+'html.jth-cat .container.has-filters>div{gap:20px!important}html.jth-cat .container.has-filters .main-content{margin:0!important}'+
+'html.jth-cat salla-filters.filters-menu{width:250px!important;flex:0 0 250px!important;background:#fff!important;border:1px solid #ece5d3!important;border-radius:16px!important;padding:4px 14px 10px!important;position:sticky!important;top:90px!important;max-height:calc(100vh - 110px)!important;overflow:auto!important;scrollbar-width:thin}'+
+'html.jth-cat salla-filters.filters-menu::before{content:"تصفية";display:block;font-size:18px;font-weight:800;color:#000;padding:10px 0 8px;border-bottom:1px solid #f0ebdd}'+
+'html.jth-cat .prdoucts-list-filters{margin:0 0 12px!important}}'+
+'html.jth-cat .s-filters-widget-container{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #f0ebdd!important;border-radius:0!important;padding:10px 0!important;margin:0!important}'+
+'html.jth-cat .s-filters-widget-container:last-child{border-bottom:0!important}'+
+'html.jth-cat .s-filters-widget-title{display:flex!important;align-items:center!important;justify-content:space-between!important;background:#0B2E1F!important;color:#fff!important;font-size:14.5px!important;font-weight:800!important;line-height:1!important;padding:0 12px!important;height:40px!important;margin:0!important;border-radius:10px!important;cursor:pointer}'+'html.jth-cat .s-filters-widget-title *{color:#fff!important}'+'html.jth-cat .s-filters-widget-plusminus::before,html.jth-cat .s-filters-widget-plusminus::after{background-color:#E2B64C!important}'+'html.jth-cat .s-filters-option-name{color:#1b2a22!important;font-weight:600!important}'+
+'html.jth-cat .s-filters-widget-search-input{height:36px!important;border:1px solid #e1dccd!important;border-radius:10px!important;background:#faf8f2!important;margin-top:10px!important;padding:0 12px!important;font-size:13px!important}'+
+'html.jth-cat .s-filters-label{min-height:32px!important;gap:9px!important;font-size:13.5px!important;color:#2c3b32!important;padding:0!important;margin:0!important;align-items:center!important}'+
+'html.jth-cat .s-filters-checkbox{width:18px!important;height:18px!important;border-radius:5px!important;border:1.5px solid #c9d2cc!important;accent-color:#0B2E1F;flex:0 0 auto}'+
+'html.jth-cat .s-filters-checkbox:checked{background-color:#0B2E1F!important;border-color:#0B2E1F!important}'+
+'html.jth-cat .s-filters-label input:checked~span{font-weight:800!important;color:#0B2E1F!important}'+
+'html.jth-cat .prdoucts-list-filters select#product-filter,html.jth-cat .prdoucts-list-filters label[for=product-filter],html.jth-cat .prdoucts-list-filters .sort-by-wrapper{display:none!important}'+
+'html.jth-cat .prdoucts-list-filters{justify-content:space-between!important}';
 var st2=document.createElement('style');st2.id='jth-cat-css2';st2.textContent=CSS2;(document.head||H).appendChild(st2);
 
 /* ===== الهيدر والأقسام وفاحص الخطورة وأزرار الترتيب من الموقع القديم ===== */
@@ -91,8 +91,9 @@ function build(K,D,box){if(document.getElementById('jth-catwp'))return;
    if(k==='body')return BODY;if(k==='currentScript')return null;
    var v=t[k];return typeof v==='function'?v.bind(t):v}});
  [K.cats,K.haz].forEach(function(c){try{(new Function('document',c))(doc)}catch(e){try{console.warn('jth-cat',e)}catch(z){}}});
- count(R);sortBar();
+ count(R);
 }
+sortBar();
 /* عدد منتجات القسم من سلة نفسها */
 function count(R){var b=R.querySelector('.jk-hero__chips li b');if(!b||!window.salla||!salla.api)return;b.textContent='…';var tot=0,pg=0;
  function next(r){tot+=(r.data||[]).length;pg++;if(r.cursor&&r.cursor.next&&pg<40)return salla.api.request(r.cursor.next.replace(/^https?:\/\/[^/]+\/store\/v1\//,'')).then(next);b.textContent=tot}
