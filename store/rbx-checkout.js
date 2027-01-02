@@ -19,7 +19,7 @@
 		if(!out.length)[].forEach.call(document.querySelectorAll('[role=radio]'),function(r){out.push({el:r,box:box(r),on:r.getAttribute('aria-checked')==='true'});});
 		return out.filter(function(o){var t=(o.box&&o.box.textContent)||'';return RB.test(t)||TR.test(t);});
 	}
-	function sel(){var o=opts();for(var i=0;i<o.length;i++)if(o[i].on)return RB.test(o[i].box.textContent)?'rb':'tr';return null;}
+	function sel(){var o=opts();for(var i=0;i<o.length;i++)if(o[i].on)return RB.test(o[i].box.textContent)?'rb':'tr';if(!o.length){var t=document.body.innerText||'',a=t.indexOf('شركة الشحن'),b=a>-1?t.indexOf('الدفع',a+10):-1;if(a>-1){var seg=t.slice(a,b>a?b:a+400);if(RB.test(seg))return 'rb';if(TR.test(seg))return 'tr';}}return null;}
 	function close(){var m=document.getElementById('jzrb');if(m)m.remove();}
 	function show(){
 		if(document.getElementById('jzrb'))return;
@@ -38,7 +38,7 @@
 	document.addEventListener('click',function(e){
 		var t=e.target; if(!t||!t.closest||t.closest('#jzrb')) return;
 		var btn=t.closest('button,[role=button]');
-		if(btn&&/تأكيد شركة الشحن|اختيار شركة الشحن|متابعة|إتمام|ادفع|Pay/i.test(btn.textContent||'')&&!ack&&sel()==='rb'){e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();pend=btn;show();return;}
+		if(btn&&/تأكيد شركة الشحن|اختيار شركة الشحن|متابعة|إتمام|اتمام|إكمال|اكمال|ادفع|Pay/i.test(btn.textContent||'')&&!ack&&sel()==='rb'){e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();pend=btn;show();return;}
 		var hit=opts().filter(function(o){return o.box&&o.box.contains(t);})[0];
 		if(hit&&RB.test(hit.box.textContent)){ack=false;setTimeout(function(){if(sel()==='rb')show();},60);}
 	},true);
