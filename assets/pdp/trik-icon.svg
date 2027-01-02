@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 300 300" role="img" aria-label="T">
+ <defs>
+  <radialGradient id="a" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(201 0 -40 254 0 0)">
+   <stop stop-color="#140B37"/><stop offset=".35" stop-color="#0E0730"/><stop offset=".64" stop-color="#090423"/><stop offset="1" stop-color="#030211" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="b" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(119 -38 48 215 310 234)">
+   <stop stop-color="#1B1040"/><stop offset=".35" stop-color="#130B35"/><stop offset=".68" stop-color="#0A0621"/><stop offset="1" stop-color="#02020E" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="c" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(243 0 63 248 300 0)">
+   <stop stop-color="#6945A2"/><stop offset=".15" stop-color="#603D94"/><stop offset=".31" stop-color="#4C3279"/><stop offset=".49" stop-color="#37235E"/><stop offset=".64" stop-color="#261847"/><stop offset=".79" stop-color="#190F32" stop-opacity=".78"/><stop offset="1" stop-color="#100932" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="d" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(177 0 47 197 0 300)">
+   <stop stop-color="#6945A3"/><stop offset=".22" stop-color="#563789"/><stop offset=".42" stop-color="#392563"/><stop offset=".62" stop-color="#201344" stop-opacity=".94"/><stop offset=".83" stop-color="#0A0522" stop-opacity=".77"/><stop offset="1" stop-color="#090520" stop-opacity="0"/>
+  </radialGradient>
+ </defs>
+ <path fill="#020210" d="M0 0H300V300H0Z"/>
+ <path fill="url(#a)" d="M0 0H300V300H0Z"/>
+ <path fill="url(#b)" d="M0 0H300V300H0Z"/>
+ <path fill="url(#c)" d="M0 0H300V300H0Z"/>
+ <path fill="url(#d)" d="M0 0H300V300H0Z"/>
+ <path fill="#FFFFFF" d="M112 70.2H188.9L185.1 85C183.6 90.3 179.2 96.35 175.85 96.35H156.65L140 165.32H166.42L109.42 230.2L133.68 182.82H110.9L131.61 96.35H105.84Z"/>
+</svg>
