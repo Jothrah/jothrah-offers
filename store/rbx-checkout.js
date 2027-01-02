@@ -20,6 +20,7 @@
 		return out.filter(function(o){var t=(o.box&&o.box.textContent)||'';return RB.test(t)||TR.test(t);});
 	}
 	function sel(){var o=opts();for(var i=0;i<o.length;i++)if(o[i].on)return RB.test(o[i].box.textContent)?'rb':'tr';if(!o.length){var t=document.body.innerText||'',a=t.indexOf('شركة الشحن'),b=a>-1?t.indexOf('الدفع',a+10):-1;if(a>-1){var seg=t.slice(a,b>a?b:a+400);if(RB.test(seg))return 'rb';if(TR.test(seg))return 'tr';}}return null;}
+	function pickTrik(){var o=opts();for(var i=0;i<o.length;i++){if(TR.test(o[i].box.textContent)&&!RB.test(o[i].box.textContent)){(o[i].el.click?o[i].el:o[i].box).click();return true;}}return false;}
 	function close(){var m=document.getElementById('jzrb');if(m)m.remove();}
 	function show(){
 		if(document.getElementById('jzrb'))return;
@@ -33,7 +34,7 @@
 		'<button type="button" class="ok">فهمت، أكمل بريد بوكس</button><button type="button" class="no">أبغى توصيل للبيت (تريك)</button></div>';
 		document.body.appendChild(m);
 		m.querySelector('.ok').onclick=function(){ack=true;close();if(pend){var p=pend;pend=null;setTimeout(function(){p.click();},30);}};
-		m.querySelector('.no').onclick=function(){pend=null;close();var o=opts();for(var i=0;i<o.length;i++){if(TR.test(o[i].box.textContent)){(o[i].el.click?o[i].el:o[i].box).click();break;}}};
+		m.querySelector('.no').onclick=function(){pend=null;close();if(pickTrik())return;var ed=[].filter.call(document.querySelectorAll('button,[role=button],a'),function(b){if(!/تعديل/.test(b.textContent||''))return false;var c=b;for(var i=0;i<6&&c;i++){var t=c.textContent||'';if(/شركة الشحن/.test(t))return !/عنوان التوصيل/.test(t);c=c.parentElement;}return false;})[0];if(ed){ed.click();var n=0,iv=setInterval(function(){if(pickTrik()||++n>20)clearInterval(iv);},250);}};
 	}
 	document.addEventListener('click',function(e){
 		var t=e.target; if(!t||!t.closest||t.closest('#jzrb')) return;
