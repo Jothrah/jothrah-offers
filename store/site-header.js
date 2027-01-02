@@ -108,3 +108,6 @@ var s=document.createElement('script');s.src='https://offers.jothrah.com/store/p
 
 /* JTH_CAT_LOADER: صفحات التصنيفات بنفس أيقونات وبطاقات الرئيسية (للرجوع احذف هذا البلوك) */
 (function(){if(!/\/c\d+\/?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://offers.jothrah.com/store/cat.js?v=13';s.async=true;(document.head||document.documentElement).appendChild(s)})();
+
+/* JTH_RBX_CART: تنبيه ريد بوكس قبل الدفع */
+(function(){var s=document.createElement('script');s.src='https://offers.jothrah.com/store/rbx-cart.js?v=1';s.async=true;(document.head||document.documentElement).appendChild(s)})();
